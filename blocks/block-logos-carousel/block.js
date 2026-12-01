@@ -50,20 +50,26 @@ if (!window.loadSplide) {
   const initCarousel = (splideElement) => {
     const inSidebar = !!splideElement.closest(".sidebar");
 
+    // "Items Per Slide" (data-per-page, 1-8): items from the ldpi breakpoint up, and the most shown on smaller
+    // screens. Without it, the carousel keeps its default counts. Sidebars keep their own counts, capped by it.
+    const perPageField = parseInt(splideElement.dataset.perPage, 10) || 0;
+    const cap = (n) => (perPageField ? Math.min(n, perPageField) : n);
+    const desktop = (n) => (inSidebar ? cap(n) : perPageField || n);
+
     loadSplide(() => {
       new Splide(splideElement, {
         type: "loop",
-        perPage: 1,
+        perPage: cap(1),
         perMove: 1,
         arrows: false,
         pagination: true,
         mediaQuery: "min",
         breakpoints: {
           [window.themeBreakpoints?.tablet ?? 768]: {
-            perPage: inSidebar ? 2 : 3,
+            perPage: cap(inSidebar ? 2 : 3),
           },
           [window.themeBreakpoints?.ldpi ?? 1024]: {
-            perPage: inSidebar ? 3 : 6,
+            perPage: desktop(inSidebar ? 3 : 6),
             pagination: false,
           },
         },

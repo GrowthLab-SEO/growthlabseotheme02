@@ -648,6 +648,18 @@ if (!function_exists('get_carousel_autoplay_attr')) {
     }
 }
 
+// data-per-page attribute of a carousel with an "Items Per Slide" value ('' when the field is empty). The carousel
+// script shows that many items from the ldpi breakpoint up and never more on smaller screens. Clamped to 1-8.
+if (!function_exists('get_carousel_per_page_attr')) {
+    function get_carousel_per_page_attr($per_page)
+    {
+        if ($per_page === '' || $per_page === null || $per_page === false) return '';
+
+        $per_page = max(1, min(8, (int) $per_page));
+        return ' data-per-page="' . $per_page . '"';
+    }
+}
+
 // Prints a background video: muted, looping and inline, so browsers autoplay it like a background image. The
 // wrapper takes the classes of the background picture it replaces (e.g. "bg-image gradient-overlay"), so the overlays
 // of the section apply to it the same way. $video is an ACF file array, an attachment ID or a URL; $poster (same

@@ -178,6 +178,29 @@
             "ui": 1
         },
         {
+            "key": "field_6a3b2c9d4e5f4",
+            "label": "Items Per Slide",
+            "name": "carousel_per_page",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Items shown at once on desktop (1024px and wider), from 1 to 8. Tablets and phones keep their own count, never more than this one. Empty: the default count of the carousel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 1,
+            "max": 8,
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_691a42de04ff5",
             "label": "Background Image",
             "name": "background_image",
@@ -910,5 +933,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795139918
+    "modified": 1796167784
 }

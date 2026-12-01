@@ -62,12 +62,21 @@ if (!window.loadSplide) {
     const focusFor = (n) => (n % 2 === 1 ? "center" : false);
     const trimFor = (n) => (n % 2 === 1 ? true : false);
 
-    if (carousel.closest(".sidebar")) {
+    const inSidebar = !!carousel.closest(".sidebar");
+    if (inSidebar) {
       perPageTablet = 1;
       perPageLdpi = 1;
     }
 
     if (!splideElement) return;
+
+    // "Items Per Slide" (data-per-page, 1-8): items from the ldpi breakpoint up, and the most shown on tablets.
+    // Without it, the carousel keeps the counts of its type. Sidebars keep one item.
+    const perPageField = parseInt(splideElement.dataset.perPage, 10) || 0;
+    if (perPageField) {
+      perPageTablet = Math.min(perPageTablet, perPageField);
+      if (!inSidebar) perPageLdpi = perPageField;
+    }
 
     loadSplide(() => {
       new Splide(splideElement, {
