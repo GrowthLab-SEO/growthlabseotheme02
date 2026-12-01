@@ -3,6 +3,20 @@
 All notable changes to GrowthLab Theme 02. The version is in `style.css` and goes up with every update that is pushed:
 patch (1.0.x) for fixes, minor (1.x.0) for new features or changes editors can see.
 
+## 1.5.0 - 2026-12-01
+
+### Added
+- "Items Per Slide" number field (1 to 8, empty by default) next to "Carousel Autoplay" in
+  Logos Carousel and Posts Carousel. From 1024px up the carousel shows that
+  many items. Tablets and phones keep their own count but never show more than it.
+  Carousels in a sidebar keep their narrow count. Empty keeps the count the carousel had before.
+- Helper `get_carousel_per_page_attr()` (see `CHILD-THEMES.md`).
+
+### Check after updating
+- Nothing changes until an editor fills in "Items Per Slide".
+- Child themes that override a carousel block template or `footer.php`, or its script, don't get the field until
+  they copy the `data-per-page` attribute and the script changes.
+
 ## 1.4.1 - 2026-11-27
 
 ### Fixed
