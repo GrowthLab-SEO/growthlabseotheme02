@@ -445,7 +445,7 @@
                             "name": "google_maps_embed_code",
                             "aria-label": "",
                             "type": "text",
-                            "instructions": "Paste the embed URL only (starts with https:\/\/www.google.com\/maps\/embed) Not the full code - just the src URL.",
+                            "instructions": "Paste the embed URL only (starts with https://www.google.com/maps/embed) Not the full code - just the src URL.",
                             "required": false,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -623,7 +623,7 @@
                 },
                 {
                     "key": "field_6960a065e98ee",
-                    "label": "Twitter\/X URL",
+                    "label": "Twitter/X URL",
                     "name": "twitterx_url",
                     "aria-label": "",
                     "type": "text",
@@ -814,6 +814,27 @@
                     "mime_types": "",
                     "allow_in_bindings": 0,
                     "preview_size": "medium"
+                },
+                {
+                    "key": "field_6a5d2f7b8c9e1",
+                    "label": "Hide Post Metadata",
+                    "name": "hide_post_meta",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Post metadata is the line of information printed under the featured image of every blog post (at the top of the post when it has no featured image): the author's name, the publish date (in the date format of Settings › General) and the post's categories, linked to their archives. Turn this on to hide it on every post.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1
                 },
                 {
                     "key": "field_6960a06616700",
@@ -1451,5 +1472,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1792796649
+    "modified": 1796850855
 }

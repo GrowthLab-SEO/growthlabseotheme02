@@ -37,3 +37,13 @@
     }
   }
 }
+
+// Metadata line of a blog post (template-parts/post-meta.php). Text styles come from .formatted-text. Author and date
+// never break inside, so on small screens the line wraps between items and keeps reading as one line.
+.post-meta {
+  margin-bottom: var(--sp-sm);
+
+  &__item {
+    white-space: nowrap;
+  }
+}
