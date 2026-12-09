@@ -3,6 +3,23 @@
 All notable changes to GrowthLab Theme 02. The version is in `style.css` and goes up with every update that is pushed:
 patch (1.0.x) for fixes, minor (1.x.0) for new features or changes editors can see.
 
+## 1.6.0 - 2026-12-09
+
+### Added
+- Blog posts show a metadata line under the featured image, or at the top of the post when it has none:
+  "Author: name | publish date | categories", with the categories linked to their archives. It uses the
+  formatted-text styles and, on small screens, wraps between items instead of stacking them. The date follows
+  the date format of Settings › General.
+- Site Options, Internal Pages: "Hide Post Metadata" (off by default) hides that line on every post. It is also in
+  the per-language options.
+- Template part `template-parts/post-meta.php`.
+
+### Check after updating
+- Every blog post shows the new line until an editor turns on "Hide Post Metadata". Sync the Site Options field
+  group in ACF (Field Groups › Sync) so the switch appears.
+- Child themes that override `single.php` don't print the line until they add
+  `get_template_part('template-parts/post-meta')` after the featured image.
+
 ## 1.5.0 - 2026-12-01
 
 ### Added
