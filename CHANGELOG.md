@@ -3,6 +3,22 @@
 All notable changes to GrowthLab Theme 02. The version is in `style.css` and goes up with every update that is pushed:
 patch (1.0.x) for fixes, minor (1.x.0) for new features or changes editors can see.
 
+## 1.7.0 - 2026-12-14
+
+### Added
+- "Autoplay Interval" range field (2 to 10 seconds in whole numbers, 6 by default) under "Carousel Autoplay" in
+  Logos Carousel, Posts Carousel and Selling Points. It sets how long each slide stays before the carousel moves to the next one, and shows only
+  while "Carousel Autoplay" is on.
+
+### Changed
+- `get_carousel_autoplay_attr()` and `get_carousel_autoplay_interval()` take the carousel's interval as an optional
+  argument (see `CHILD-THEMES.md`). Called without it, they keep the shared default.
+
+### Check after updating
+- Carousels saved before this version have no interval value and keep moving every 6 seconds, as before.
+- Child themes that override a carousel block template or `footer.php` don't get the field until they pass it:
+  `get_carousel_autoplay_attr($carousel_autoplay ?? false, $carousel_autoplay_interval ?? null)`.
+
 ## 1.6.0 - 2026-12-09
 
 ### Added
