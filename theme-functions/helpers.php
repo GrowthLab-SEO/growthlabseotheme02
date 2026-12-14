@@ -620,26 +620,32 @@ if (!function_exists('get_page_hero_style')) {
     }
 }
 
-// Autoplay interval of every carousel, in milliseconds: long enough to read a card or a testimonial before it moves.
-// Filter: theme_carousel_autoplay_interval.
+// Autoplay interval of a carousel, in milliseconds. $seconds is its "Autoplay Interval" field: a whole number from 2 to
+// 10 seconds. Without it, the default is long enough to read a card or a testimonial before it moves.
+// Filter: theme_carousel_autoplay_interval (the default, 6000 ms).
 if (!function_exists('get_carousel_autoplay_interval')) {
-    function get_carousel_autoplay_interval()
+    function get_carousel_autoplay_interval($seconds = null)
     {
+        if ($seconds !== '' && $seconds !== null && $seconds !== false) {
+            return max(2, min(10, (int) round((float) $seconds))) * 1000;
+        }
+
         return (int) apply_filters('theme_carousel_autoplay_interval', 6000);
     }
 }
 
 // data-splide attribute of a carousel whose "Carousel Autoplay" field is on ('' when off). Splide merges it over the
-// options of the block script, so every carousel plays at the same pace. It pauses on hover and focus, and Splide
-// keeps it paused for visitors who prefer reduced motion. rewind lets "slide" carousels start over at the end.
+// options of the block script. $interval is the carousel's "Autoplay Interval" field in seconds (the shared default
+// when empty). It pauses on hover and focus, and Splide keeps it paused for visitors who prefer reduced motion.
+// rewind lets "slide" carousels start over at the end.
 if (!function_exists('get_carousel_autoplay_attr')) {
-    function get_carousel_autoplay_attr($enabled)
+    function get_carousel_autoplay_attr($enabled, $interval = null)
     {
         if (!$enabled) return '';
 
         $options = array(
             'autoplay' => true,
-            'interval' => get_carousel_autoplay_interval(),
+            'interval' => get_carousel_autoplay_interval($interval),
             'pauseOnHover' => true,
             'pauseOnFocus' => true,
             'rewind' => true,

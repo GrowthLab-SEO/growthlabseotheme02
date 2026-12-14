@@ -169,6 +169,7 @@ Root classes: `block logos-carousel`. Files: `blocks/block-logos-carousel/`.
 | Field | Label | Type | Options and notes |
 |---|---|---|---|
 | `carousel_autoplay` | Carousel Autoplay | true_false | default: off. Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion |
+| `carousel_autoplay_interval` | Autoplay Interval | range | default: `6`. How long each slide stays before the carousel moves to the next one, in seconds (s): whole numbers from 2 to 10. Default: 6 seconds. shown when carousel_autoplay on |
 | `carousel_per_page` | Items Per Slide | number | Items shown at once on desktop (1024px and wider), from 1 to 8. Tablets and phones keep their own count, never more than this one. Empty: the default count of the carousel |
 | `side_image` | Side Image | image |  |
 | `title` | Title | text |  |
@@ -186,6 +187,7 @@ Root classes: `block posts-carousel`. Files: `blocks/block-posts-carousel/`.
 | Field | Label | Type | Options and notes |
 |---|---|---|---|
 | `carousel_autoplay` | Carousel Autoplay | true_false | default: off. Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion |
+| `carousel_autoplay_interval` | Autoplay Interval | range | default: `6`. How long each slide stays before the carousel moves to the next one, in seconds (s): whole numbers from 2 to 10. Default: 6 seconds. shown when carousel_autoplay on |
 | `carousel_per_page` | Items Per Slide | number | Items shown at once on desktop (1024px and wider), from 1 to 8. Tablets and phones keep their own count, never more than this one. Empty: the default count of the carousel |
 | `background_image` | Background Image | image |  |
 | `carousel_type` | Carousel Type | select | `custom` Custom Items, `case-result` Case Results, `team` Team Members, `post` Blog Posts, `testimonial` Testimonials |
@@ -247,6 +249,7 @@ Root classes: `block selling-points`. Files: `blocks/block-selling-points/`.
 | Field | Label | Type | Options and notes |
 |---|---|---|---|
 | `carousel_autoplay` | Carousel Autoplay | true_false | default: off. Moves to the next slide every 6 seconds. It pauses while the visitor hovers or focuses the carousel, and doesn't play for visitors who ask their system to reduce motion |
+| `carousel_autoplay_interval` | Autoplay Interval | range | default: `6`. How long each slide stays before the carousel moves to the next one, in seconds (s): whole numbers from 2 to 10. Default: 6 seconds. shown when carousel_autoplay on |
 | `background_type` | Background Type | select | `light` Light, `dark` Dark, `image` Image. default: `dark` |
 | `background_image` | Background Image | image |  |
 | `title` | Title | text |  |

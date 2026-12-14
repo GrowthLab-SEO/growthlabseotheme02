@@ -177,6 +177,36 @@
             "ui": 1
         },
         {
+            "key": "field_6a7f4b9c0d1e1",
+            "label": "Autoplay Interval",
+            "name": "carousel_autoplay_interval",
+            "aria-label": "",
+            "type": "range",
+            "instructions": "How long each slide stays before the carousel moves to the next one, in seconds (s): whole numbers from 2 to 10. Default: 6 seconds.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a1d4b7e0c1a1",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 6,
+            "min": 2,
+            "max": 10,
+            "allow_in_bindings": 0,
+            "step": 1,
+            "prepend": "",
+            "append": "s"
+        },
+        {
             "key": "field_6a3b2c9d4e5f1",
             "label": "Items Per Slide",
             "name": "carousel_per_page",
@@ -393,5 +423,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796167784
+    "modified": 1797285598
 }
