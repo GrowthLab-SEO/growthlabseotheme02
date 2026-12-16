@@ -8,6 +8,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Declared global because functions.php doesn't always load this file in the global scope: WP-CLI, for one, loads
+// WordPress inside a function, and without this the shared functions would read null
+global $default_colors, $default_fonts;
+
 // Default colors of the color scheme (Customizer > Colors), read by color-scheme.php, the editor palettes and TinyMCE
 $default_colors = [
     'primary' => [
