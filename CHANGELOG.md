@@ -3,6 +3,22 @@
 All notable changes to GrowthLab Theme 02. The version is in `style.css` and goes up with every update that is pushed:
 patch (1.0.x) for fixes, minor (1.x.0) for new features or changes editors can see.
 
+## 1.8.0 - 2026-12-16
+
+### Changed
+- The ACF JSON sync (field groups, ACF post types and taxonomies) also runs after deploys that don't go through WP
+  Pusher: Dashboard › Updates, automatic updates, zip uploads, Git or FTP. It runs once per theme version, on the
+  first admin or cron request that sees the new version. WP Pusher deploys still sync as before.
+- `CHILD-THEMES.md`: the `child-themes.json` example uses this theme's folder name.
+
+### Fixed
+- WP-CLI reads the theme's default colors and fonts. Before, every command printed "Trying to access array offset on
+  null" warnings and the shared functions got no defaults.
+
+### Check after updating
+- Nothing to do. On the first admin visit after the update the sync checks the ACF JSON once; it imports nothing
+  when WP Pusher already synced it.
+
 ## 1.7.0 - 2026-12-14
 
 ### Added
