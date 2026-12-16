@@ -314,7 +314,10 @@ add_filter('acf/settings/save_json', 'my_acf_json_save_point');
 add_filter('acf/settings/load_json', 'my_acf_json_load_point');
 
 /**
- * Synchronize ACF Fields after theme updates (CI/CD Integration)
+ * Synchronize ACF Fields after theme updates
+ *
+ * Runs after every deploy, whatever brought the new files (WP Pusher, Dashboard › Updates, a zip upload, Git or
+ * FTP): on WP Pusher's own actions, and on the first admin or cron request that sees a new theme Version.
  *
  * Automatically imports ACF fields from parent theme respecting:
  * - Child theme overrides (if exists)
@@ -530,8 +533,24 @@ $acf_sync = function () use ($_theme_dir) {
     }
 };
 
+// Deploys through WP Pusher
 add_action('wppusher_theme_was_updated',   $acf_sync);
 add_action('wppusher_theme_was_installed', $acf_sync);
+
+// Any other deploy: once per theme version, on the first admin or cron request that runs the new files (automatic
+// updates run in cron, and the request that installs an update still runs the old code). The version is stored
+// before the sync so a failing sync is not retried on every request; the hash check inside $acf_sync skips the
+// import when the JSON didn't change, e.g. right after WP Pusher already synced it.
+add_action('wp_loaded', function () use ($acf_sync, $_theme_dir) {
+    if (!is_admin() && !wp_doing_cron()) return;
+
+    $version = (string) wp_get_theme($_theme_dir)->get('Version');
+    if ($version === '' || get_option('acf_json_parent_sync_version') === $version) return;
+
+    // Autoloaded: it is read on every admin and cron request
+    update_option('acf_json_parent_sync_version', $version, true);
+    $acf_sync();
+});
 
 // Allow HTML in ACF fields
 add_filter('acf/shortcode/allow_unsafe_html', function () {

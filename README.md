@@ -89,9 +89,9 @@ Defined in `theme-functions/acf-functions.php`:
 - **Load:** field groups are read from the parent theme's `acf-json/` and, when a child theme is active, also from the child theme's `acf-json/`.
 - **Save:** edits made in the ACF admin are written to the **active** theme's `acf-json/` (`get_stylesheet_directory()`), so with a child theme active they go to the child. The folder is created automatically on the first save.
 
-### WP Pusher deploy sync
+### ACF sync on deploys
 
-`theme-functions/acf-functions.php` hooks a sync routine to `wppusher_theme_was_updated` and `wppusher_theme_was_installed`. After WP Pusher deploys the theme it imports the parent theme's JSON into the database, so changes made in the repository go live without a manual "Sync":
+`theme-functions/acf-functions.php` imports the parent theme's JSON into the database, so changes made in the repository go live without a manual "Sync". It runs after every deploy, whatever brought the new files: on WP Pusher's `wppusher_theme_was_updated` and `wppusher_theme_was_installed` actions, and on the first admin or cron request that runs a new theme `Version` (Dashboard › Updates, automatic updates, a zip upload, Git or FTP). The version last seen is kept in the `acf_json_parent_sync_version` option.
 
 - It only runs when this theme is the active theme or the parent of the active theme, and only if ACF is loaded.
 - It hashes `acf-json/group_*.json`, `post_type_*.json` and `taxonomy_*.json` and does nothing when the hash matches the one stored in the `acf_json_parent_sync_hash` option.
@@ -179,7 +179,7 @@ growthlabseotheme02/
 ├── template-parts/      Heroes, cards, pagination, posts filters, social networks, Splide navigation, maps
 ├── theme-functions/
 │   ├── acf-functions.php        Block registration and cache, block CSS inlining, options page,
-│   │                            ACF JSON paths, WP Pusher sync, unsafe HTML filters, color picker palette
+│   │                            ACF JSON paths, deploy sync, unsafe HTML filters, color picker palette
 │   ├── color-scheme.php         Default colors, Customizer color settings, CSS variables
 │   ├── fonts-selector.php       Default fonts, Customizer font settings, bundled font faces
 │   ├── helpers.php              General helpers (see reference below)
@@ -409,7 +409,7 @@ Block templates and template parts print content fields through `wp_kses_post()`
 The list of block folders is cached in a transient (24 hours, per active theme). It is rebuilt automatically when a `block.json` is added or modified (hash of paths and modification times), on theme switch (for both the new and the previous theme), and on every admin request while `WP_DEBUG` is on. To force it, use **Clear block cache** in the admin bar.
 
 **ACF > Field Groups shows "Sync available".**
-The JSON in `acf-json/` (parent or child) is newer than the database copy, for example after a `git pull` or a deploy where the WP Pusher sync did not run or was cut short. Review and click **Sync**. Edits made in the admin are saved back to the active theme's `acf-json/`, so commit them.
+The JSON in `acf-json/` (parent or child) is newer than the database copy, for example after a `git pull` or a deploy whose sync was cut short. Review and click **Sync**. Edits made in the admin are saved back to the active theme's `acf-json/`, so commit them.
 
 **A block field added later shows its default instead of nothing.**
 Expected: `get_block_fields()` fills unsaved fields with their ACF default until the block is saved again.
