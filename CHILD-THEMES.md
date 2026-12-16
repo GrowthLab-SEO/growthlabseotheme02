@@ -47,7 +47,7 @@ Without step 1 the commands fail ("gulp" is not recognized). The parent loads on
 To avoid typing the path, create `child-themes.json` in the parent folder (git-ignored, paths are local):
 
 ```json
-["../growthlabseotheme03-client-name"]
+["../growthlabseotheme02-client-name"]
 ```
 
 The new child theme mirrors the parent structure:
