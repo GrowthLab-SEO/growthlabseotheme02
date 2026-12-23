@@ -3,6 +3,16 @@
 All notable changes to GrowthLab Theme 02. The version is in `style.css` and goes up with every update that is pushed:
 patch (1.0.x) for fixes, minor (1.x.0) for new features or changes editors can see.
 
+## 1.8.1 - 2026-12-22
+
+### Fixed
+- Blog posts use the same text styles as pages (`formatted-text` on the main column of `single.php`): font size,
+  line height, color, spacing of paragraphs and lists. Before, post content fell back to the browser defaults.
+
+### Check after updating
+- Open a blog post and check that its text looks like the text of a page. Child themes that style
+  `.single__main` text on their own may need to drop or adjust those rules.
+
 ## 1.8.0 - 2026-12-16
 
 ### Changed
