@@ -12,7 +12,7 @@ $post_id =  $post->ID;
 
     <div class="single__wrapper container">
 
-        <main id="main-content" role="main" class="single__main">
+        <main id="main-content" role="main" class="single__main formatted-text">
 
             <?php while (have_posts()) {
                 the_post();
